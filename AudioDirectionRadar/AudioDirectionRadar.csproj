@@ -10,7 +10,7 @@
     <AssemblyName>AudioDirectionRadar</AssemblyName>
     <Product>Radar Dźwięków 360</Product>
     <AssemblyTitle>Radar Dźwięków 360</AssemblyTitle>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <RootNamespace>AudioDirectionRadar</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Platforms>x64</Platforms>
@@ -22,6 +22,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Resource Include="../docs/obrazy/radar-71.png" Link="Assets/radar-71.png" />
     <InternalsVisibleTo Include="AudioDirectionRadar.Tests" />
     <PackageReference Include="NAudio" Version="2.2.1" />
     <PackageReference Include="SkiaSharp" Version="2.88.8" />

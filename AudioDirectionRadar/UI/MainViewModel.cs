@@ -114,6 +114,17 @@ public sealed class MainViewModel : ViewModelBase
     public bool HasError => !string.IsNullOrEmpty(ErrorText);
     public bool CanRestore => _routes.Active;
     public bool HasCable => Cables.Count > 0;
+    internal AudioDeviceInfo? ActiveDevice => _running ? _observed : null;
+    internal SetupPrompt HeadphoneSetup => Settings.HeadphoneSetup;
+
+    internal bool RememberSetup(SetupPrompt prompt)
+    {
+        if (Settings.HeadphoneSetup == prompt && _settings.SaveError is null) return true;
+        Settings.HeadphoneSetup = prompt;
+        Save();
+        return _settings.SaveError is null;
+    }
+
     public bool NeedsMonitoring => _running && !_binaural.IsActive && _capture.CurrentDevice is { } d &&
         VirtualDeviceService.IsVirtualName(d.FriendlyName);
     public string MonitoringInfo => $"Żądany bufor wyjścia {_binaural.OutputBufferMs:0} ms. Odsłuch zwiększa opóźnienie.";
@@ -271,6 +282,8 @@ public sealed class MainViewModel : ViewModelBase
         ApplyProfile(Settings);
         _timer.Start();
         await StartCaptureAsync();
+        if (HeadphoneSetup != SetupPrompt.Hidden && Application.Current?.MainWindow is { IsVisible: true })
+            OpenSetupWizard();
     }
 
     private async void OnSettingsChanged(object? sender, AppSettings next)
@@ -358,7 +371,12 @@ public sealed class MainViewModel : ViewModelBase
         await StartCaptureAsync(cable);
     }
 
-    private async Task StartCaptureAsync(AudioDeviceInfo? manual = null, bool returnToWindows = false, bool reopen = false)
+    // Gra ma własne przypisanie wyjścia. Nie zmieniaj domyślnych urządzeń Windows.
+    internal Task ListenToGameAsync() =>
+        !_routes.Active && _cable is { } cable ? StartCaptureAsync(gameCable: cable) : Task.CompletedTask;
+
+    private async Task StartCaptureAsync(AudioDeviceInfo? manual = null, bool returnToWindows = false,
+        bool reopen = false, AudioDeviceInfo? gameCable = null)
     {
         if (_busy) return;
         _busy = true;
@@ -374,8 +392,8 @@ public sealed class MainViewModel : ViewModelBase
             if (!reopen && !_routes.Restore(Settings, rollback: true))
                 throw new InvalidOperationException("Nie udało się przywrócić urządzeń Windows. Spróbuj ponownie.");
 
-            string? id = manual == null ? Settings.SelectedDeviceId : null;
-            string? expectedCable = null;
+            string? id = manual == null ? gameCable?.Id ?? Settings.SelectedDeviceId : null;
+            string? expectedCable = gameCable?.Id;
             bool automatic = !reopen && !returnToWindows && manual is null && id is null && Settings.AutoSwitchDefaultDevice;
             if (manual != null || automatic)
             {
@@ -391,11 +409,11 @@ public sealed class MainViewModel : ViewModelBase
 
             await _capture.StartAsync(id);
             if (expectedCable != null && !string.Equals(expectedCable, _capture.CurrentDevice?.Id, StringComparison.OrdinalIgnoreCase))
-                throw new InvalidOperationException("Windows nie udostępnił wybranego kabla. Sprawdź domyślne wyjście.");
-            if (manual != null)
+                throw new InvalidOperationException("Windows nie udostępnił wybranego kabla. Sprawdź urządzenia odtwarzania.");
+            if ((manual ?? gameCable) is { } selectedCable)
             {
-                Settings.CableDeviceId = manual.Id;
-                Settings.SelectedDeviceId = null;
+                Settings.CableDeviceId = selectedCable.Id;
+                Settings.SelectedDeviceId = gameCable?.Id;
                 Save();
             }
             _running = true;
@@ -501,6 +519,7 @@ public sealed class MainViewModel : ViewModelBase
             options.AddRange(devices);
             // WPF przechowuje także wewnętrzny indeks zaznaczenia. Przed podmianą
             // list jawnie usuń stary wybór bez zapisywania wartości przejściowych.
+            var cableId = _cable?.Id ?? Settings.CableDeviceId;
             _device = _output = _cable = null;
             OnPropertyChanged(nameof(SelectedDevice));
             OnPropertyChanged(nameof(SelectedBinauralOutput));
@@ -508,7 +527,7 @@ public sealed class MainViewModel : ViewModelBase
             var selected = SelectOrMissing(options, Settings.SelectedDeviceId);
             Devices = options;
             Cables = devices.Where(d => VirtualDeviceService.IsVbCable(d.FriendlyName)).ToArray();
-            var cable = VirtualDeviceService.SelectCable(Cables, Settings.CableDeviceId) ??
+            var cable = VirtualDeviceService.SelectCable(Cables, cableId) ??
                      (Cables.Count == 1 ? Cables[0] : null);
             var outputs = new List<AudioDeviceInfo> { Choice("", "Automatycznie · inne wyjście fizyczne") };
             outputs.AddRange(_binaural.GetPhysicalOutputDevices());
@@ -560,10 +579,23 @@ public sealed class MainViewModel : ViewModelBase
     private void OpenSetupWizard()
     {
         RefreshDevices();
-        var window = _services.GetRequiredService<SetupWizardWindow>();
-        window.Owner = Application.Current.MainWindow;
-        window.ShowDialog();
-        RefreshDevices();
+        // Nakładka "zawsze na wierzchu" nie może zasłaniać kroków kreatora.
+        bool restoreOverlay = _overlayVisible;
+        SetOverlay(false, false);
+        try
+        {
+            var window = _services.GetRequiredService<SetupWizardWindow>();
+            window.Owner = Application.Current.MainWindow;
+            window.ShowDialog();
+        }
+        finally
+        {
+            if (!_dispatcher.HasShutdownStarted)
+            {
+                SetOverlay(restoreOverlay, false);
+                RefreshDevices();
+            }
+        }
     }
 
     private void ToggleTest()

@@ -52,7 +52,7 @@ public partial class SettingsWindow : Window
 
     private void OnResetClick(object sender, RoutedEventArgs e)
     {
-        DataContext = new AppSettings();
+        DataContext = new AppSettings { HeadphoneSetup = _settings.Current.HeadphoneSetup };
         Notice.Text = "Po zapisaniu przywrócisz cały profil, w tym źródło, położenie radaru i wybór próbki.";
     }
 }

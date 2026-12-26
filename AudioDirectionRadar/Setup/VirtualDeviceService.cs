@@ -191,24 +191,26 @@ public sealed class VirtualDeviceService : IDisposable
     /// the speaker "Configure" wizard (set 7.1) — there is no public API to set a
     /// speaker configuration, so we take the user straight to it.
     /// </summary>
-    public void OpenSoundControlPanel()
+    public bool OpenSoundControlPanel()
     {
-        StartShell("rundll32.exe", "shell32.dll,Control_RunDLL mmsys.cpl,,0");
+        return StartShell("rundll32.exe", "shell32.dll,Control_RunDLL mmsys.cpl,,0");
     }
 
     /// <summary>Opens Windows Settings → Sound, where spatial sound is configured.</summary>
-    public void OpenSpatialSoundSettings()
+    public bool OpenSpatialSoundSettings()
     {
-        StartShell("ms-settings:sound", null);
+        return StartShell("ms-settings:sound", null);
     }
 
     /// <summary>Opens the VB-CABLE download page in the default browser.</summary>
-    public void OpenVbCableDownloadPage()
+    public bool OpenVbCableDownloadPage()
     {
-        StartShell(VbCableDownloadUrl, null);
+        return StartShell(VbCableDownloadUrl, null);
     }
 
-    private void StartShell(string fileName, string? arguments)
+    public bool OpenVolumeMixer() => StartShell("ms-settings:apps-volume", null);
+
+    private bool StartShell(string fileName, string? arguments)
     {
         try
         {
@@ -219,11 +221,13 @@ public sealed class VirtualDeviceService : IDisposable
             };
             if (arguments is not null)
                 psi.Arguments = arguments;
-            System.Diagnostics.Process.Start(psi);
+            using var process = System.Diagnostics.Process.Start(psi);
+            return true;
         }
         catch (Exception ex)
         {
             _logger.LogWarning(ex, "Nie udało się otworzyć {File}.", fileName);
+            return false;
         }
     }
 

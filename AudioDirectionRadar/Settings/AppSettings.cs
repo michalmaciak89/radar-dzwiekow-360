@@ -1,5 +1,12 @@
 namespace AudioDirectionRadar.Settings;
 
+public enum SetupPrompt
+{
+    Offer,
+    ResumeInstallation,
+    Hidden
+}
+
 /// <summary>The monitoring path the user has chosen (specification §9).</summary>
 public enum ListeningMode
 {
@@ -94,6 +101,7 @@ public sealed class AppSettings
     /// <summary>Recording (capture) device to restore as default after the radar stops (e.g. the real mic).</summary>
     public string? RestoreRecordingDeviceId { get; set; }
     public bool GameRulesWarningAccepted { get; set; }
+    public SetupPrompt HeadphoneSetup { get; set; } = SetupPrompt.Offer;
 
     public void Normalize()
     {

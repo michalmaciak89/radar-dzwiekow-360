@@ -1,72 +1,178 @@
 <Window x:Class="AudioDirectionRadar.Setup.SetupWizardWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Kreator konfiguracji 7.1" Width="610" Height="800" MinWidth="540" MinHeight="480"
+        Title="Kreator konfiguracji 7.1" Width="640" Height="700" MinWidth="530" MinHeight="410"
         MaxHeight="{Binding Source={x:Static SystemParameters.WorkArea}, Path=Height}"
         Language="pl-PL" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True"
         Background="{StaticResource PanelBackground}" Foreground="{StaticResource PanelForeground}"
         WindowStartupLocation="CenterOwner">
-    <Grid Margin="18">
+    <Window.Resources>
+        <Style x:Key="StepText" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="Margin" Value="0,0,0,12"/>
+            <Setter Property="LineHeight" Value="21"/>
+        </Style>
+    </Window.Resources>
+    <Grid Margin="22,18">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
-        <StackPanel Margin="0,0,0,12">
-            <TextBlock Text="Konfiguracja dźwięku 7.1" Style="{StaticResource Title}"/>
-            <TextBlock Text="{Binding ActiveName, StringFormat='Aktywne źródło · {0}'}" Style="{StaticResource Note}"/>
-            <TextBlock Text="{Binding DiagFormat}" Style="{StaticResource Note}" Foreground="{StaticResource Accent}"/>
-            <TextBlock Text="{Binding ErrorText}" Foreground="{StaticResource Amber}" Visibility="{Binding HasError, Converter={StaticResource Visible}}"/>
+        <StackPanel Margin="0,0,0,14">
+            <TextBlock x:Name="StepNumber" Style="{StaticResource Label}"/>
+            <TextBlock x:Name="StepHeading" Style="{StaticResource Title}" AutomationProperties.LiveSetting="Polite"/>
+            <ProgressBar x:Name="StepProgress" Maximum="5" Height="4" Margin="0,12,0,0"
+                         Background="{StaticResource Line}" BorderThickness="0" Foreground="{StaticResource Accent}"
+                         AutomationProperties.Name="Postęp konfiguracji"/>
         </StackPanel>
-        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+        <ScrollViewer Grid.Row="1" x:Name="PageScroll" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
             <StackPanel>
-                <Border Style="{StaticResource Card}">
-                    <StackPanel>
-                        <TextBlock Style="{StaticResource Heading}" Text="1. Sprawdź dostępne wyjścia"/>
-                        <TextBlock Text="Jeśli Twoje wyjście obsługuje 8 kanałów, wybierz je w panelu głównym i przejdź do testu. Dla sprzętu stereo możesz użyć wirtualnego kabla."/>
-                        <TextBlock x:Name="Detection" Style="{StaticResource Note}" Margin="0,8,0,8"/>
-                        <WrapPanel>
-                            <Button Content="Sprawdź ponownie" Click="OnDetectClick" IsEnabled="{Binding CanChange}" Margin="0,0,8,4"/>
-                            <Button Content="Strona pobierania VB-CABLE" Click="OnOpenDownloadClick" Margin="0,0,0,4"/>
-                        </WrapPanel>
-                        <TextBlock Text="Sterownik instalujesz samodzielnie. Po instalacji odśwież urządzenia." Style="{StaticResource Note}"/>
+                <StackPanel x:Name="WelcomePage" Visibility="Collapsed">
+                    <Border Style="{StaticResource Card}">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="2*"/>
+                                <ColumnDefinition Width="3*"/>
+                            </Grid.ColumnDefinitions>
+                            <Image Source="/AudioDirectionRadar;component/Assets/radar-71.png" MaxHeight="218" Margin="0,0,18,0"
+                                   AutomationProperties.Name="Przykład radaru 7.1 z silnym wskazaniem po prawej stronie"/>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock Style="{StaticResource Heading}" Text="Kroki z boku czy zza pleców?"/>
+                                <TextBlock Style="{StaticResource StepText}" Text="Gdy gra wysyła dźwięk 7.1, radar pokazuje przód, boki i tył. Wystarczą zwykłe słuchawki."/>
+                                <TextBlock Text="Możesz też korzystać wyłącznie ze wskazań na ekranie." Foreground="{StaticResource Muted}"/>
+                            </StackPanel>
+                        </Grid>
+                    </Border>
+                    <TextBlock Style="{StaticResource StepText}" Text="Kreator pomoże Ci zainstalować VB-CABLE, ustawić 7.1 w Windows i grze oraz wybrać słuchawki. Na końcu sprawdzisz kierunki na ekranie."/>
+                    <TextBlock x:Name="WelcomeStatus" Style="{StaticResource Note}" Foreground="{StaticResource Accent}" Margin="0,0,0,10"/>
+                    <TextBlock Style="{StaticResource Note}" Text="Możesz pominąć konfigurację i wrócić do niej przyciskiem „Kreator konfiguracji 7.1” w panelu głównym."/>
+                    <Button Content="Sprawdź kanały obecnego źródła" Click="OnCurrentSourceClick" HorizontalAlignment="Left"
+                            Margin="0,14,0,0" IsEnabled="{Binding CanMonitor}"/>
+                </StackPanel>
+
+                <StackPanel x:Name="InstallPage" Visibility="Collapsed">
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock x:Name="Detection" Style="{StaticResource Heading}" AutomationProperties.LiveSetting="Polite"/>
+                            <TextBlock x:Name="DetectionHint" TextWrapping="Wrap"/>
+                            <Button Content="Sprawdź ponownie" Click="OnDetectClick" IsEnabled="{Binding CanChange}"
+                                    Margin="0,12,0,0" HorizontalAlignment="Left"/>
+                        </StackPanel>
+                    </Border>
+                    <StackPanel x:Name="InstallSteps">
+                        <TextBlock Style="{StaticResource StepText}"><Bold>1. </Bold>Pobierz podstawowy pakiet VB-CABLE dla Windows ze strony producenta VB-Audio. Wystarczy jeden kabel.</TextBlock>
+                        <Button Content="Strona pobierania VB-CABLE" Click="OnOpenDownloadClick" HorizontalAlignment="Left" Margin="0,0,0,14"/>
+                        <TextBlock Style="{StaticResource StepText}"><Bold>2. </Bold>Kliknij pobrany plik ZIP prawym przyciskiem i wybierz „Wyodrębnij wszystkie”. Otwórz rozpakowany folder.</TextBlock>
+                        <TextBlock Style="{StaticResource StepText}"><Bold>3. </Bold>Kliknij prawym przyciskiem instalator <Bold>VBCABLE_Setup_x64.exe</Bold> i wybierz „Uruchom jako administrator”. Kliknij „Install Driver”.</TextBlock>
+                        <TextBlock Style="{StaticResource StepText}"><Bold>4. </Bold>Zapisz pracę i wybierz „Wznów po restarcie”. Uruchom ponownie Windows, a potem otwórz Radar Dźwięków 360.</TextBlock>
+                        <TextBlock Style="{StaticResource Note}" Text="Jeśli widzisz tylko „Remove Driver”, sprawdź w panelu dźwięku, czy w karcie „Odtwarzanie” jest włączone urządzenie CABLE Input."/>
+                        <Button Content="Panel dźwięku" Click="OnOpenSoundPanelClick" HorizontalAlignment="Left" Margin="0,10,0,0"/>
                     </StackPanel>
-                </Border>
-                <Border Style="{StaticResource Card}">
-                    <StackPanel>
-                        <TextBlock Style="{StaticResource Heading}" Text="2. Skonfiguruj VB-CABLE"/>
-                        <ComboBox ItemsSource="{Binding Cables}" SelectedItem="{Binding SelectedCable}" IsEnabled="{Binding CanChange}"
-                                  Visibility="{Binding HasCable, Converter={StaticResource Visible}}" AutomationProperties.Name="Kabel wirtualny"/>
-                        <TextBlock Text="Na czas nasłuchu kabel zostanie domyślnym wyjściem Windows także dla rozmów. Mikrofon pozostanie bez zmian. Bez odsłuchu możesz nie słyszeć gry."
-                                   Style="{StaticResource Note}" Foreground="{StaticResource Amber}" Margin="0,8,0,10"/>
-                        <Button Content="Ustaw kabel jako wyjście i uruchom nasłuch" HorizontalAlignment="Left"
-                                Command="{Binding SwitchCableCommand}" IsEnabled="{Binding HasCable}"/>
-                        <TextBlock Style="{StaticResource Note}" Text="W panelu dźwięku wybierz kabel, kliknij „Konfiguruj” i ustaw 7.1. Wyłącz efekty dźwięku przestrzennego Windows. Po zmianie formatu połącz się ponownie."/>
-                        <WrapPanel Margin="0,10,0,0">
-                            <Button Content="Panel dźwięku" Click="OnOpenSoundPanelClick" Margin="0,0,8,4"/>
-                            <Button Content="Dźwięk przestrzenny" Click="OnOpenSpatialClick" Margin="0,0,8,4"/>
-                            <Button Content="Połącz ponownie" Command="{Binding RestartCommand}" Margin="0,0,0,4"/>
-                        </WrapPanel>
-                        <CheckBox Content="Włącz odsłuch na słuchawkach" IsEnabled="{Binding CanMonitor}" IsChecked="{Binding IsBinaural}"/>
-                        <ComboBox ItemsSource="{Binding BinauralOutputs}" SelectedItem="{Binding SelectedBinauralOutput}"
-                                  IsEnabled="{Binding CanChange}" AutomationProperties.Name="Słuchawki do odsłuchu"/>
-                        <TextBlock Style="{StaticResource Note}" Text="{Binding MonitoringInfo}"/>
-                        <TextBlock Style="{StaticResource Note}" Text="{Binding BinauralStatus}"/>
-                    </StackPanel>
-                </Border>
-                <Border Style="{StaticResource Card}">
-                    <StackPanel>
-                        <TextBlock Style="{StaticResource Heading}" Text="3. Sprawdź kanały aktywnego źródła"/>
-                        <Button Command="{Binding StartCommand}" Content="Uruchom nasłuch" HorizontalAlignment="Left"
-                                Visibility="{Binding ShowStart, Converter={StaticResource Visible}}" Margin="0,0,0,8"/>
+                </StackPanel>
+
+                <StackPanel x:Name="FormatPage" Visibility="Collapsed">
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Heading}" Text="Wyjście wirtualne w Windows"/>
+                            <ComboBox ItemsSource="{Binding Cables}" SelectedItem="{Binding SelectedCable}" IsEnabled="{Binding CanChange}"
+                                      AutomationProperties.Name="Kabel wirtualny"/>
+                            <TextBlock x:Name="FormatStatus" Style="{StaticResource Note}" Margin="0,10,0,0"
+                                       AutomationProperties.LiveSetting="Polite"/>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Style="{StaticResource StepText}"><Bold>1. </Bold>W panelu dźwięku otwórz kartę „Odtwarzanie”. Zaznacz <Bold>CABLE Input</Bold>. Wirtualny kabel odbierze dźwięk gry. Pozostaw swój mikrofon bez zmian.</TextBlock>
+                    <WrapPanel Margin="0,0,0,10">
+                        <Button Content="Panel dźwięku" Click="OnOpenSoundPanelClick" Margin="0,0,8,4"/>
+                        <Button Content="Ustawienia dźwięku" Click="OnOpenSpatialClick" Margin="0,0,0,4"/>
+                    </WrapPanel>
+                    <TextBlock Style="{StaticResource StepText}"><Bold>2. </Bold>Wybierz „Konfiguruj” → „7.1”. Uwzględnij głośniki boczne i tylne, przejdź dalej i zatwierdź. Jeśli 7.1 jest już aktywne, przejdź do następnego kroku.</TextBlock>
+                    <TextBlock Style="{StaticResource StepText}"><Bold>3. </Bold>Jeśli brakuje 7.1, sprawdź „Właściwości” → „Zaawansowane” i poszukaj formatu 8-kanałowego. Wyłącz efekty przestrzenne na kablu, jeśli łączą kanały. Sprawdź ponownie po zapisaniu zmian.</TextBlock>
+                    <Button Content="Sprawdź ponownie" Click="OnDetectClick" IsEnabled="{Binding CanChange}" HorizontalAlignment="Left"/>
+                </StackPanel>
+
+                <StackPanel x:Name="RoutePage" Visibility="Collapsed">
+                    <TextBlock Style="{StaticResource StepText}" Text="W grze wybierz „7.1”, „Głośniki” lub „Kino domowe”. Wybierz poniżej sposób przesyłania dźwięku. Po zmianie wyjścia może być konieczny restart gry."/>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Heading}" Text="Tylko gra"/>
+                            <TextBlock Style="{StaticResource StepText}">Włącz grę. W jej ustawieniach lub w mikserze Windows wybierz dla gry <Bold>CABLE Input</Bold>. Rozmowy i powiadomienia mogą zostać na słuchawkach. Następnie wybierz „Słuchaj gry z kabla”.</TextBlock>
+                            <WrapPanel>
+                                <Button Content="Mikser głośności" Click="OnOpenMixerClick" Margin="0,0,8,4"/>
+                                <Button x:Name="GameOnly" Content="Słuchaj gry z kabla" Click="OnGameOnlyClick" Margin="0,0,0,4"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Heading}" Text="Cały komputer na czas nasłuchu"/>
+                            <TextBlock Style="{StaticResource StepText}" Text="W grze i mikserze wybierz wyjście domyślne. Przycisk poniżej przełączy domyślne wyjścia Windows, także dla rozmów. Mikrofon pozostanie bez zmian."/>
+                            <Button x:Name="SwitchSystem" Content="Ustaw kabel jako wyjście i uruchom nasłuch" HorizontalAlignment="Left"
+                                    Command="{Binding SwitchCableCommand}"/>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Foreground="{StaticResource Amber}" Text="Po przełączeniu na kabel gra może zamilknąć. Odsłuch na słuchawkach włączysz w kolejnym kroku."/>
+                    <Button Content="Połącz ponownie" Command="{Binding RestartCommand}" HorizontalAlignment="Left" Margin="0,12,0,0"/>
+                </StackPanel>
+
+                <StackPanel x:Name="HeadphonesPage" Visibility="Collapsed">
+                    <TextBlock Style="{StaticResource StepText}" Text="Radar analizuje kierunki z oryginalnych kanałów gry. Jeśli chcesz też słyszeć grę, włącz wirtualne 7.1 na słuchawkach."/>
+                    <Border Style="{StaticResource Card}">
+                        <StackPanel>
+                            <TextBlock Style="{StaticResource Heading}" Text="Wyjście słuchawkowe"/>
+                            <ComboBox ItemsSource="{Binding BinauralOutputs}" SelectedItem="{Binding SelectedBinauralOutput}"
+                                      IsEnabled="{Binding CanChange}" AutomationProperties.Name="Fizyczne słuchawki do odsłuchu"/>
+                            <TextBlock Style="{StaticResource Note}" Text="Podłącz słuchawki, wybierz je po nazwie i zacznij od niskiej głośności."/>
+                            <Button Content="Odśwież urządzenia" Click="OnDetectClick" IsEnabled="{Binding CanChange}"
+                                    Margin="0,12,0,8" HorizontalAlignment="Left"/>
+                            <CheckBox x:Name="Monitor" Content="Włącz odsłuch na słuchawkach" IsChecked="{Binding IsBinaural}"/>
+                            <TextBlock Style="{StaticResource Note}" Foreground="{StaticResource Accent}" Text="{Binding BinauralStatus}"
+                                       AutomationProperties.LiveSetting="Polite"/>
+                        </StackPanel>
+                    </Border>
+                    <TextBlock Style="{StaticResource StepText}" Text="Jeśli korzystasz tylko z obrazu, pozostaw odsłuch wyłączony. Gra musi nadal przesyłać dźwięk na CABLE Input."/>
+                    <TextBlock Style="{StaticResource Note}" Text="Aby uniknąć echa, wyłącz „Nasłuchuj tego urządzenia” w Windows, gdy korzystasz z odsłuchu radaru."/>
+                    <TextBlock Style="{StaticResource Note}" Text="{Binding MonitoringInfo}"/>
+                </StackPanel>
+
+                <StackPanel x:Name="TestPage" Visibility="Collapsed">
+                    <TextBlock Style="{StaticResource StepText}" Text="W panelu dźwięku wybierz aktywne wyjście, a potem „Konfiguruj” → „Testuj”. Obserwuj poziomy kanałów podczas pomiaru. Powtórz próbę w grze."/>
+                    <WrapPanel Margin="0,0,0,8">
+                        <Button Content="Panel dźwięku" Click="OnOpenSoundPanelClick" Margin="0,0,8,4"/>
+                        <Button Content="Połącz ponownie" Command="{Binding RestartCommand}" Margin="0,0,8,4"/>
+                        <Button Content="Uruchom nasłuch" Command="{Binding StartCommand}" Margin="0,0,0,4"
+                                Visibility="{Binding ShowStart, Converter={StaticResource Visible}}"/>
+                    </WrapPanel>
+                    <Border Style="{StaticResource Card}">
                         <ContentControl Content="{Binding}" ContentTemplate="{StaticResource ChannelTest}" HorizontalContentAlignment="Stretch"/>
-                    </StackPanel>
-                </Border>
+                    </Border>
+                    <TextBlock Style="{StaticResource Note}" Text="Sam format 7.1 nie gwarantuje osobnych kierunków. Wynik zależy od sygnału, który gra wysyła podczas pomiaru."/>
+                    <TextBlock x:Name="FinishHint" Style="{StaticResource Note}"/>
+                </StackPanel>
+                <TextBlock x:Name="LaunchError" Style="{StaticResource Note}" Foreground="{StaticResource Amber}"
+                           AutomationProperties.LiveSetting="Assertive"/>
             </StackPanel>
         </ScrollViewer>
-        <DockPanel Grid.Row="2" LastChildFill="False" Margin="0,12,4,0">
-            <Button Content="Przywróć urządzenia" Command="{Binding RestoreCommand}"/>
-            <Button DockPanel.Dock="Right" Content="Zamknij" IsCancel="True" Style="{StaticResource Primary}"/>
-        </DockPanel>
+
+        <StackPanel Grid.Row="2" Margin="0,12,0,0">
+            <Border x:Name="SourceSummary" Background="{StaticResource Surface}" CornerRadius="8" Padding="12,9" Margin="0,0,0,10">
+                <StackPanel>
+                    <TextBlock Text="{Binding ActiveName, StringFormat='Aktywne źródło · {0}'}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                    <WrapPanel>
+                        <TextBlock Text="{Binding DiagFormat}" Style="{StaticResource Note}" Margin="0,4,12,0"/>
+                        <TextBlock Text="{Binding Signal}" Style="{StaticResource Note}" Foreground="{StaticResource Accent}"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="RouteStatus" Style="{StaticResource Note}" AutomationProperties.LiveSetting="Polite"/>
+                </StackPanel>
+            </Border>
+            <TextBlock Text="{Binding ErrorText}" Foreground="{StaticResource Amber}" Margin="0,0,0,8"
+                       Visibility="{Binding HasError, Converter={StaticResource Visible}}" AutomationProperties.LiveSetting="Assertive"/>
+            <Button Content="Przywróć urządzenia" Command="{Binding RestoreCommand}" HorizontalAlignment="Left"
+                    Visibility="{Binding CanRestore, Converter={StaticResource Visible}}" Margin="0,0,0,10"/>
+            <DockPanel LastChildFill="False" IsEnabled="{Binding CanChange}">
+                <Button x:Name="Dismiss" Content="Pomiń" Click="OnDismissClick" IsCancel="True"/>
+                <Button x:Name="Next" DockPanel.Dock="Right" Style="{StaticResource Primary}" Click="OnNextClick"/>
+                <Button x:Name="Back" DockPanel.Dock="Right" Content="Wstecz" Click="OnBackClick" Margin="0,0,8,0"/>
+            </DockPanel>
+        </StackPanel>
     </Grid>
 </Window>
