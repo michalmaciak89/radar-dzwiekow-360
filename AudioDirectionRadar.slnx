@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="AudioDirectionRadar.Tests/AudioDirectionRadar.Tests.csproj">
+    <Platform Project="x64" />
+  </Project>
+  <Project Path="AudioDirectionRadar/AudioDirectionRadar.csproj" />
+</Solution>

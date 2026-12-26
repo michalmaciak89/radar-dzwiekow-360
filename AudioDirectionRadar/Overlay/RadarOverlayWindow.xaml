@@ -1,0 +1,40 @@
+<Window x:Class="AudioDirectionRadar.Overlay.RadarOverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Radar Dźwięków 360" ShowActivated="False"
+        Width="{Binding OverlaySize}"
+        Height="{Binding OverlaySize}"
+        Left="{Binding Left, Mode=TwoWay}"
+        Top="{Binding Top, Mode=TwoWay}"
+        Topmost="{Binding AlwaysOnTop}"
+        Opacity="{Binding OverlayOpacity}"
+        AllowsTransparency="True"
+        WindowStyle="None"
+        ShowInTaskbar="False"
+        ResizeMode="NoResize"
+        SnapsToDevicePixels="True"
+        Background="Transparent"
+        MouseLeftButtonDown="OnWindowMouseLeftButtonDown">
+
+    <Grid>
+        <Image x:Name="RadarImage"
+               Stretch="Fill"
+               SnapsToDevicePixels="True"
+               RenderOptions.BitmapScalingMode="HighQuality" />
+
+        <!-- Resize grip, hidden when the overlay is locked. -->
+        <Thumb x:Name="ResizeThumb"
+               Width="18" Height="18"
+               HorizontalAlignment="Right"
+               VerticalAlignment="Bottom"
+               Cursor="SizeNWSE"
+               Opacity="0.35"
+               DragDelta="OnResizeThumbDragDelta">
+            <Thumb.Template>
+                <ControlTemplate TargetType="Thumb">
+                    <Path Data="M 16,0 L 16,16 L 0,16 Z" Fill="#80A0C8" />
+                </ControlTemplate>
+            </Thumb.Template>
+        </Thumb>
+    </Grid>
+</Window>

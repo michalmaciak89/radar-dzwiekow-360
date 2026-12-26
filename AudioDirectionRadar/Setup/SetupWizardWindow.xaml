@@ -1,0 +1,72 @@
+<Window x:Class="AudioDirectionRadar.Setup.SetupWizardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Kreator konfiguracji 7.1" Width="610" Height="800" MinWidth="540" MinHeight="480"
+        MaxHeight="{Binding Source={x:Static SystemParameters.WorkArea}, Path=Height}"
+        Language="pl-PL" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True"
+        Background="{StaticResource PanelBackground}" Foreground="{StaticResource PanelForeground}"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="18">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Margin="0,0,0,12">
+            <TextBlock Text="Konfiguracja dźwięku 7.1" Style="{StaticResource Title}"/>
+            <TextBlock Text="{Binding ActiveName, StringFormat='Aktywne źródło · {0}'}" Style="{StaticResource Note}"/>
+            <TextBlock Text="{Binding DiagFormat}" Style="{StaticResource Note}" Foreground="{StaticResource Accent}"/>
+            <TextBlock Text="{Binding ErrorText}" Foreground="{StaticResource Amber}" Visibility="{Binding HasError, Converter={StaticResource Visible}}"/>
+        </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="0,0,6,0">
+            <StackPanel>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Heading}" Text="1. Sprawdź dostępne wyjścia"/>
+                        <TextBlock Text="Jeśli Twoje wyjście obsługuje 8 kanałów, wybierz je w panelu głównym i przejdź do testu. Dla sprzętu stereo możesz użyć wirtualnego kabla."/>
+                        <TextBlock x:Name="Detection" Style="{StaticResource Note}" Margin="0,8,0,8"/>
+                        <WrapPanel>
+                            <Button Content="Sprawdź ponownie" Click="OnDetectClick" IsEnabled="{Binding CanChange}" Margin="0,0,8,4"/>
+                            <Button Content="Strona pobierania VB-CABLE" Click="OnOpenDownloadClick" Margin="0,0,0,4"/>
+                        </WrapPanel>
+                        <TextBlock Text="Sterownik instalujesz samodzielnie. Po instalacji odśwież urządzenia." Style="{StaticResource Note}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Heading}" Text="2. Skonfiguruj VB-CABLE"/>
+                        <ComboBox ItemsSource="{Binding Cables}" SelectedItem="{Binding SelectedCable}" IsEnabled="{Binding CanChange}"
+                                  Visibility="{Binding HasCable, Converter={StaticResource Visible}}" AutomationProperties.Name="Kabel wirtualny"/>
+                        <TextBlock Text="Na czas nasłuchu kabel zostanie domyślnym wyjściem Windows także dla rozmów. Mikrofon pozostanie bez zmian. Bez odsłuchu możesz nie słyszeć gry."
+                                   Style="{StaticResource Note}" Foreground="{StaticResource Amber}" Margin="0,8,0,10"/>
+                        <Button Content="Ustaw kabel jako wyjście i uruchom nasłuch" HorizontalAlignment="Left"
+                                Command="{Binding SwitchCableCommand}" IsEnabled="{Binding HasCable}"/>
+                        <TextBlock Style="{StaticResource Note}" Text="W panelu dźwięku wybierz kabel, kliknij „Konfiguruj” i ustaw 7.1. Wyłącz efekty dźwięku przestrzennego Windows. Po zmianie formatu połącz się ponownie."/>
+                        <WrapPanel Margin="0,10,0,0">
+                            <Button Content="Panel dźwięku" Click="OnOpenSoundPanelClick" Margin="0,0,8,4"/>
+                            <Button Content="Dźwięk przestrzenny" Click="OnOpenSpatialClick" Margin="0,0,8,4"/>
+                            <Button Content="Połącz ponownie" Command="{Binding RestartCommand}" Margin="0,0,0,4"/>
+                        </WrapPanel>
+                        <CheckBox Content="Włącz odsłuch na słuchawkach" IsEnabled="{Binding CanMonitor}" IsChecked="{Binding IsBinaural}"/>
+                        <ComboBox ItemsSource="{Binding BinauralOutputs}" SelectedItem="{Binding SelectedBinauralOutput}"
+                                  IsEnabled="{Binding CanChange}" AutomationProperties.Name="Słuchawki do odsłuchu"/>
+                        <TextBlock Style="{StaticResource Note}" Text="{Binding MonitoringInfo}"/>
+                        <TextBlock Style="{StaticResource Note}" Text="{Binding BinauralStatus}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Style="{StaticResource Heading}" Text="3. Sprawdź kanały aktywnego źródła"/>
+                        <Button Command="{Binding StartCommand}" Content="Uruchom nasłuch" HorizontalAlignment="Left"
+                                Visibility="{Binding ShowStart, Converter={StaticResource Visible}}" Margin="0,0,0,8"/>
+                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource ChannelTest}" HorizontalContentAlignment="Stretch"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+        <DockPanel Grid.Row="2" LastChildFill="False" Margin="0,12,4,0">
+            <Button Content="Przywróć urządzenia" Command="{Binding RestoreCommand}"/>
+            <Button DockPanel.Dock="Right" Content="Zamknij" IsCancel="True" Style="{StaticResource Primary}"/>
+        </DockPanel>
+    </Grid>
+</Window>

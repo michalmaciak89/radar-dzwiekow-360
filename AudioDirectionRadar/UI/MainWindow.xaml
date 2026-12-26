@@ -1,0 +1,147 @@
+<Window x:Class="AudioDirectionRadar.UI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Radar Dźwięków 360" Width="670" Height="870" MinWidth="560" MinHeight="480"
+        MaxHeight="{Binding Source={x:Static SystemParameters.WorkArea}, Path=Height}"
+        Language="pl-PL" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True"
+        Background="{StaticResource PanelBackground}" Foreground="{StaticResource PanelForeground}"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="20,16,16,14">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Margin="0,0,4,0">
+            <DockPanel Margin="0,0,0,15">
+                <Button DockPanel.Dock="Right" Content="{Binding OverlayAction}" Command="{Binding ToggleOverlayCommand}"/>
+                <Viewbox Width="34" Height="34" Margin="0,0,12,0">
+                    <Canvas Width="36" Height="36">
+                        <Ellipse Width="34" Height="34" Canvas.Left="1" Canvas.Top="1" Stroke="#4EDABE" StrokeThickness="1.6"/>
+                        <Ellipse Width="20" Height="20" Canvas.Left="8" Canvas.Top="8" Stroke="#478C8B" StrokeThickness="1.5"/>
+                        <Path Fill="#54E0C0" Data="M18,18 L18,1 A17,17 0 0 1 32,8 Z"/>
+                        <Ellipse Width="5" Height="5" Canvas.Left="15.5" Canvas.Top="15.5" Fill="White"/>
+                    </Canvas>
+                </Viewbox>
+                <TextBlock Text="Radar Dźwięków 360" Style="{StaticResource Title}" VerticalAlignment="Center"/>
+            </DockPanel>
+            <Border>
+                <Border.Style>
+                    <Style TargetType="Border" BasedOn="{StaticResource Card}">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsCapturing}" Value="True">
+                                <Setter Property="Background" Value="#122C32"/>
+                                <Setter Property="BorderBrush" Value="#255052"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <DockPanel>
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="12,0,0,0">
+                        <Button Content="Uruchom" Command="{Binding StartCommand}" Style="{StaticResource Primary}"
+                            Visibility="{Binding ShowStart, Converter={StaticResource Visible}}"/>
+                        <Button Content="Zatrzymaj" Command="{Binding StopCommand}"
+                            Visibility="{Binding IsCapturing, Converter={StaticResource Visible}}"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <WrapPanel>
+                            <TextBlock Text="{Binding StatusText}" Style="{StaticResource Label}" Margin="0,0,12,3"/>
+                            <TextBlock Text="{Binding Signal}" Style="{StaticResource Label}" Foreground="#C3D7E0" Margin="0,0,0,3"/>
+                        </WrapPanel>
+                        <TextBlock Text="{Binding ActiveName}" FontWeight="SemiBold" FontSize="16" MaxHeight="44" TextTrimming="CharacterEllipsis" ToolTip="{Binding ActiveName}"/>
+                        <TextBlock Text="{Binding DiagFormat}" Style="{StaticResource Note}" Margin="0,3,0,0"/>
+                    </StackPanel>
+                </DockPanel>
+            </Border>
+            <TextBlock Text="{Binding ErrorText}" Foreground="{StaticResource Amber}" Margin="0,0,0,10"
+                       Visibility="{Binding HasError, Converter={StaticResource Visible}}"/>
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,0,4,0">
+            <StackPanel>
+                <Border Style="{StaticResource Card}" Background="#30271C" BorderBrush="#654E30"
+                        Visibility="{Binding ShowGameWarning, Converter={StaticResource Visible}}">
+                    <StackPanel>
+                        <TextBlock Text="Zanim zagrasz online" Foreground="{StaticResource Amber}" FontWeight="SemiBold"/>
+                        <TextBlock Text="Radar analizuje dźwięk. Nie odczytuje pamięci gry. Niektóre gry zabraniają takich nakładek. Przed użyciem sprawdź regulamin gry." Style="{StaticResource Note}" Foreground="#E8D8C1"/>
+                        <Button Content="Rozumiem" Margin="0,10,0,0" Command="{Binding AcceptWarningCommand}" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Źródło dźwięku" Style="{StaticResource Heading}"/>
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="Odśwież" Command="{Binding RefreshDevicesCommand}" Margin="8,0,0,0"/>
+                            <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding SelectedDevice}" IsEnabled="{Binding CanChange}"
+                                      AutomationProperties.Name="Źródło dźwięku"/>
+                        </DockPanel>
+                        <TextBlock Text="{Binding SourceHint}" Style="{StaticResource Note}"/>
+                        <Border Height="1" Background="{StaticResource Line}" Margin="0,13,0,8"/>
+                        <CheckBox IsChecked="{Binding IsBinaural}" IsEnabled="{Binding CanMonitor}" FontWeight="SemiBold"
+                                  Content="Odsłuch przestrzenny na słuchawkach"/>
+                        <TextBlock Text="{Binding BinauralStatus}" Style="{StaticResource Note}"/>
+                        <TextBlock Text="Wirtualne wyjście może nie być słyszalne. Włącz odsłuch tutaj albo skonfiguruj go w Windows."
+                                   Style="{StaticResource Note}" Foreground="{StaticResource Amber}"
+                                   Visibility="{Binding NeedsMonitoring, Converter={StaticResource Visible}}"/>
+                        <Expander Header="Wyjście słuchawkowe" Margin="0,10,0,0">
+                            <StackPanel Margin="0,8,0,0">
+                                <ComboBox ItemsSource="{Binding BinauralOutputs}" SelectedItem="{Binding SelectedBinauralOutput}"
+                                          IsEnabled="{Binding CanChange}" AutomationProperties.Name="Wyjście słuchawkowe"/>
+                                <TextBlock Text="{Binding MonitoringInfo}" Style="{StaticResource Note}"/>
+                            </StackPanel>
+                        </Expander>
+                        <Button Content="Przywróć urządzenia" Command="{Binding RestoreCommand}" HorizontalAlignment="Left"
+                                Margin="0,10,0,0" Visibility="{Binding CanRestore, Converter={StaticResource Visible}}"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Test kanałów" Style="{StaticResource Heading}"/>
+                        <ContentControl Content="{Binding}" ContentTemplate="{StaticResource ChannelTest}" HorizontalContentAlignment="Stretch"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="Wykrywanie dźwięku" Style="{StaticResource Heading}"/>
+                        <WrapPanel>
+                            <Button Content="Wczytaj WAV lub MP3" Command="{Binding LoadTargetCommand}" Margin="0,0,8,0"/>
+                            <Button Content="Usuń próbkę" Command="{Binding ClearTargetCommand}" Visibility="{Binding HasTarget, Converter={StaticResource Visible}}"/>
+                        </WrapPanel>
+                        <TextBlock Text="{Binding TargetStatus}" Margin="0,9,0,0"/>
+                        <TextBlock Text="Najlepiej sprawdza się krótka, wyraźna próbka bez tła. Podobieństwo nie gwarantuje trafienia." Style="{StaticResource Note}"/>
+                        <StackPanel Visibility="{Binding HasTarget, Converter={StaticResource Visible}}">
+                            <WrapPanel Margin="0,8,0,6">
+                                <CheckBox Content="Wykrywaj próbkę" Margin="0,4,22,4" IsEnabled="{Binding TargetReady}" IsChecked="{Binding TargetEnabled}"/>
+                                <CheckBox Content="Pokazuj tylko cel" IsEnabled="{Binding CanFilterTarget}" IsChecked="{Binding TargetOnly}" Margin="0,4"/>
+                            </WrapPanel>
+                            <StackPanel IsEnabled="{Binding CanFilterTarget}">
+                                <TextBlock Text="{Binding TargetThreshold, StringFormat='Próg podobieństwa · {0:P0}'}"/>
+                                <Slider Minimum="0.3" Maximum="0.95" Value="{Binding TargetThreshold}" TickFrequency="0.01"
+                                        IsSnapToTickEnabled="True" AutomationProperties.Name="Próg podobieństwa"/>
+                                <TextBlock Text="Wyższy próg ogranicza fałszywe trafienia, ale może pominąć cichsze dźwięki."
+                                           Style="{StaticResource Note}" Margin="0,0,0,12"/>
+                                <TextBlock Text="{Binding TargetHoldSeconds, StringFormat='Czas wyświetlania celu · {0:0.0} s'}"/>
+                                <Slider Minimum="0.2" Maximum="6" TickFrequency="0.2" IsSnapToTickEnabled="True"
+                                        Value="{Binding TargetHoldSeconds}" AutomationProperties.Name="Czas wyświetlania celu"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource Card}">
+                    <Expander Header="Diagnostyka i poziomy kanałów">
+                        <StackPanel>
+                            <TextBlock Text="{Binding MetricsText}" Style="{StaticResource Note}" Margin="0,10,0,10"/>
+                            <TextBlock Text="Kanał                RMS     Szczyt" FontFamily="Consolas" Foreground="{StaticResource Accent}"/>
+                            <TextBlock Text="{Binding Levels}" FontFamily="Consolas" Margin="0,4,0,0"/>
+                            <TextBlock Text="RMS to średni poziom sygnału po filtracji. Długość bloku nie mierzy całego opóźnienia." Style="{StaticResource Note}"/>
+                        </StackPanel>
+                    </Expander>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+        <DockPanel Grid.Row="2" Margin="0,12,4,0" LastChildFill="False">
+            <Button Content="Kreator konfiguracji 7.1" Command="{Binding OpenSetupWizardCommand}"/>
+            <Button Content="Ustawienia" Command="{Binding OpenSettingsCommand}" DockPanel.Dock="Right"/>
+        </DockPanel>
+    </Grid>
+</Window>

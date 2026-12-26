@@ -1,0 +1,27 @@
+# Pliki lokalne i wyniki kompilacji
+[Bb]in/
+[Oo]bj/
+artifacts/
+publish/
+out/
+TestResults/
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.log
+*.pdb
+*.zip
+*.nupkg
+.env
+.env.*
+*.pfx
+*.key
+settings.json
+Thumbs.db
+Desktop.ini
+
+# Prywatne materiały robocze
+/konkurencja/
+/Audio_Direction_Radar_Spec_v2.md
