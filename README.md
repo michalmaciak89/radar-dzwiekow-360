@@ -1,6 +1,12 @@
 # Radar Dźwięków 360
 
-**Zobacz, z której strony dochodzi dźwięk w grze.** Radar Dźwięków 360 to polska nakładka dla Windows 10 i 11 (x64), stworzona z myślą o osobach niesłyszących i słabosłyszących oraz graczach, którym trudno rozpoznać kierunek dźwięku.
+**Wirtualne 7.1 na zwykłych słuchawkach stereo.** Ktoś nadchodzi z prawej strony czy z tyłu po prawej? Radar Dźwięków 360 pokazuje tę różnicę na ekranie, nawet gdy grasz na słuchawkach z dwoma kanałami.
+
+Gdy gra wysyła dźwięk 7.1 przez VB-CABLE, radar analizuje każdy kanał osobno i pokazuje kierunki wokół Twojej postaci. Po włączeniu odsłuchu przestrzennego program emuluje układ głośników 7.1 w słuchawkach. Wskazania na ekranie działają również przy wyłączonym odsłuchu.
+
+[Jak skonfigurować 7.1 na słuchawkach](docs/INSTRUKCJA.md#kabel) · [Jak sprawdzić, czy gra wysyła dźwięk z tyłu](docs/INSTRUKCJA.md#pomiar)
+
+Radar Dźwięków 360 to polska nakładka dla Windows 10 i 11 (x64), stworzona z myślą o osobach niesłyszących i słabosłyszących oraz graczach, którym trudno rozpoznać kierunek dźwięku.
 
 [Pobierz program dla Windows x64](https://github.com/michalmaciak89/radar-dzwiekow-360/releases/latest/download/Radar-Dzwiekow-360-win-x64.zip) · [Instrukcja krok po kroku](docs/INSTRUKCJA.md) · [Wszystkie wydania](https://github.com/michalmaciak89/radar-dzwiekow-360/releases)
 
@@ -10,7 +16,7 @@ Radar jest częścią większego projektu realizowanego w ramach platformy **[Pi
 
 Gdy gra podpowiada kierunek wyłącznie dźwiękiem, kolorowe sektory na ekranie pomagają zdecydować, w którą stronę spojrzeć. Możesz poszukać towarzysza po odgłosie kroków, obrócić się w stronę wołania o pomoc albo zauważyć nadjeżdżający pojazd i zejść mu z drogi.
 
-| Stereo na słuchawkach | Dźwięk wielokanałowy 7.1 |
+| Gra wysyła stereo | Gra wysyła 7.1 przez VB-CABLE |
 |:---:|:---:|
 | ![Radar stereo pokazuje dźwięk i dopasowanie próbki po lewej stronie.](docs/obrazy/stereo.png) | ![Radar 7.1 pokazuje kilka kierunków, z najsilniejszym sygnałem i dopasowaniem próbki po prawej.](docs/obrazy/radar-71.png) |
 | Widać różnicę między lewą i prawą stroną. | Widać także przód, boki i tył, jeśli gra przesyła osobne kanały. |
@@ -24,7 +30,14 @@ Dłuższy sektor oznacza silniejszy sygnał. Różowy znacznik pojawia się po r
 3. Uruchom grę. W panelu **Źródło dźwięku** wybierz te same słuchawki lub głośniki, na które gra wysyła dźwięk. Na początek pozostaw wyłączony dodatkowy odsłuch.
 4. Jeśli nasłuch jest zatrzymany, kliknij **Uruchom**. Obróć postać w pobliżu stałego źródła dźwięku. Obserwuj, jak zmieniają się sektory.
 
-**Do pracy w stereo wystarczą zwykłe słuchawki lub głośniki.** Jeśli gra obsługuje 7.1, a słuchawki udostępniają tylko stereo, możesz użyć opcjonalnego sterownika VB-CABLE. Wirtualny kabel sam nie odtwarza dźwięku w słuchawkach. Instrukcja pokazuje, jak włączyć odsłuch i wrócić do wcześniejszych ustawień.
+### Jak włączyć wirtualne 7.1 na słuchawkach
+
+1. [Zainstaluj VB-CABLE](docs/INSTRUKCJA.md#kabel) i [ustaw 7.1 w Windows oraz w grze](docs/INSTRUKCJA.md#kanaly).
+2. Skieruj dźwięk gry na **CABLE Input** i wybierz **CABLE Input** jako **Źródło dźwięku** w radarze.
+3. W sekcji **Wyjście słuchawkowe** wybierz fizyczne słuchawki i włącz **Odsłuch przestrzenny na słuchawkach**, jeśli chcesz również słyszeć grę.
+4. Kliknij **Sprawdź kanały** podczas testu głośników lub w scenie z dźwiękami po bokach i z tyłu.
+
+Dokładność wskazań zależy od sygnału z gry. Jeśli gra wysyła wyłącznie stereo, radar rozróżnia lewą i prawą stronę. Samo ustawienie 7.1 w Windows nie odtworzy brakujących kanałów tylnych.
 
 ## Instrukcja dla graczy
 
