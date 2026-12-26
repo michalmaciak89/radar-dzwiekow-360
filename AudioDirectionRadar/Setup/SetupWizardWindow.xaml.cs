@@ -1,6 +1,6 @@
 using System.ComponentModel;
 using System.Windows;
-using AudioDirectionRadar.Audio;
+using Step = AudioDirectionRadar.Setup.SetupStep;
 using AudioDirectionRadar.Settings;
 using AudioDirectionRadar.UI;
 
@@ -9,8 +9,6 @@ namespace AudioDirectionRadar.Setup;
 /// <summary>Kreator korzysta z tej samej sesji i tego samego pomiaru co panel główny.</summary>
 public partial class SetupWizardWindow : Window
 {
-    private enum Step { Welcome, Install, Format, Route, Headphones, Test }
-
     private readonly VirtualDeviceService _devices;
     private readonly MainViewModel _panel;
     private readonly FrameworkElement[] _pages;
@@ -27,21 +25,14 @@ public partial class SetupWizardWindow : Window
         _panel.PropertyChanged += OnPanelChanged;
         Closed += (_, _) => _panel.PropertyChanged -= OnPanelChanged;
 
-        bool resume = _panel.HeadphoneSetup == SetupPrompt.ResumeInstallation;
-        GoTo(resume ? (_panel.HasCable ? Step.Format : Step.Install) : Step.Welcome);
+        GoTo(SetupFlow.FirstStep(_panel.HeadphoneSetup, _panel.HasCable));
+        Loaded += (_, _) =>
+        {
+            if (_step == Step.Welcome) Next.Focus();
+        };
     }
 
     private static Visibility Display(bool visible) => visible ? Visibility.Visible : Visibility.Collapsed;
-
-    private static bool IsSurround(AudioDeviceInfo? device)
-    {
-        if (device is not { ChannelCount: 8 }) return false;
-        var layout = ChannelMapper.BuildLayout(device.ChannelCount, device.ChannelMask);
-        return ChannelMapper.ClassifyTopology(layout) == InputTopology.RealSurround71;
-    }
-
-    private bool CableActive => _panel.SelectedCable is { } cable &&
-        _panel.ActiveDevice is { } active && active.Id == cable.Id && IsSurround(active);
 
     private void GoTo(Step step)
     {
@@ -80,16 +71,17 @@ public partial class SetupWizardWindow : Window
         if (e.PropertyName is nameof(MainViewModel.SelectedCable) or nameof(MainViewModel.HasCable)
             or nameof(MainViewModel.CanChange) or nameof(MainViewModel.CanRestore)
             or nameof(MainViewModel.IsCapturing) or nameof(MainViewModel.IsBinaural)
-            or nameof(MainViewModel.DiagFormat))
+            or nameof(MainViewModel.DiagFormat) or nameof(MainViewModel.Signal)
+            or nameof(MainViewModel.CapabilityTesting) or nameof(MainViewModel.BinauralOutputs))
             UpdateActions();
     }
 
     private void UpdateActions()
     {
         bool installed = _panel.HasCable;
-        bool ready = IsSurround(_panel.SelectedCable);
-        bool active = CableActive;
-        WelcomeStatus.Text = installed ? "Wykryto VB-CABLE. Możesz pominąć instalację."
+        bool ready = SetupFlow.IsSurround(_panel.SelectedCable);
+        bool active = SetupFlow.IsConnected(_panel.SelectedCable, _panel.ActiveDevice);
+        WelcomeStatus.Text = installed ? "Wykryto VB-CABLE. Zaczniesz od ustawień Windows w kroku 2."
             : "Instalacja sterownika wymaga uprawnień administratora i restartu Windows.";
         Detection.Text = installed ? "Wykryto VB-CABLE" : "Nie wykryto wyjścia VB-CABLE";
         DetectionHint.Text = installed
@@ -98,17 +90,23 @@ public partial class SetupWizardWindow : Window
         InstallSteps.Visibility = Display(!installed);
         FormatStatus.Text = !installed ? "Brak kabla. Wróć do instalacji i sprawdź urządzenia."
             : _panel.SelectedCable == null ? "Wybierz z listy kabel, na który skierujesz grę."
-            : ready ? "Windows udostępnia układ 7.1. Możesz przejść dalej."
-            : "Brakuje układu 7.1 z osobnymi bokami i tyłem. Zmień format i kliknij „Sprawdź ponownie”.";
+            : ready ? "Windows udostępnia układ 7.1. Kliknij „Dalej”."
+            : "Wybrany kabel nie udostępnia pełnego układu 7.1. Zmień format i kliknij „Sprawdź ponownie”.";
         FormatStatus.Foreground = (System.Windows.Media.Brush)FindResource(ready ? "Accent" : "Amber");
+        FormatGuide.Text = ready ? "Opcjonalnie sprawdź ustawienia głośników" : "Jak włączyć 7.1";
 
         SwitchSystem.IsEnabled = ready;
         GameOnly.IsEnabled = _panel.CanChange && ready && !_panel.CanRestore;
-        Monitor.IsEnabled = _panel.CanMonitor && active;
+        bool hasOutput = _panel.BinauralOutputs.Any(d => d.Id != "" && d.ChannelCount > 0);
+        Monitor.IsEnabled = _panel.CanMonitor && active && (hasOutput || _panel.IsBinaural);
+        MissingOutput.Visibility = Display(!hasOutput);
+        ReopenCable.Visibility = Display(_panel.ActiveDevice?.Id == _panel.SelectedCable?.Id && installed);
         RouteStatus.Text = _currentSourceOnly ? ""
             : !_panel.CanChange ? "Trwa zmiana źródła…"
-            : active ? (_panel.CanRestore ? "Kabel jest domyślnym wyjściem Windows do zatrzymania nasłuchu."
-                : "Radar odbiera 7.1 z kabla. Sprawdź sygnał po włączeniu gry.")
+            : active && _panel.CanRestore ? "Domyślne wyjścia zmieniono na czas nasłuchu."
+            : active && _step != Step.Route ? ""
+            : active && _panel.HasSignal ? "Sygnał na kablu. Przejdź do wyboru słuchawek."
+            : active ? "Kabel połączony. Włącz dźwięk w grze, aby zobaczyć sygnał."
             : !ready ? "Wróć do kroku 2 i sprawdź format kabla."
             : _panel.CanRestore ? "Przywróć urządzenia przed zmianą sposobu połączenia."
             : _step == Step.Route ? "Wybierz jeden ze sposobów połączenia powyżej."
@@ -126,12 +124,9 @@ public partial class SetupWizardWindow : Window
             Step.Test => "Przejdź do radaru",
             _ => "Dalej"
         };
-        Next.IsEnabled = _step switch
-        {
-            Step.Format => ready,
-            Step.Route or Step.Headphones => active,
-            _ => true
-        };
+        Next.IsEnabled = SetupFlow.CanContinue(_step, ready, active, _currentSourceOnly, _panel.CapabilityTesting);
+        if (_step == Step.Test && _panel.CapabilityTesting)
+            Next.Content = "Trwa pomiar…";
     }
 
     private void OnNextClick(object sender, RoutedEventArgs e)
@@ -140,7 +135,7 @@ public partial class SetupWizardWindow : Window
         switch (_step)
         {
             case Step.Welcome:
-                GoTo(_panel.HasCable ? Step.Format : Step.Install);
+                GoTo(SetupFlow.DriverStep(_panel.HasCable));
                 break;
             case Step.Install:
                 if (_panel.HasCable) GoTo(Step.Format);
@@ -156,7 +151,7 @@ public partial class SetupWizardWindow : Window
                 GoTo(Step.Test);
                 break;
             case Step.Test:
-                Close();
+                DialogResult = true;
                 break;
         }
     }
@@ -182,6 +177,14 @@ public partial class SetupWizardWindow : Window
     {
         _currentSourceOnly = true;
         GoTo(Step.Test);
+    }
+
+    private void OnRestoreClick(object sender, RoutedEventArgs e)
+    {
+        if (!_panel.RestoreCommand.CanExecute(null)) return;
+        if (!_currentSourceOnly && _step is Step.Test or Step.Headphones)
+            GoTo(Step.Route);
+        _panel.RestoreCommand.Execute(null);
     }
 
     private async void OnGameOnlyClick(object sender, RoutedEventArgs e) => await _panel.ListenToGameAsync();

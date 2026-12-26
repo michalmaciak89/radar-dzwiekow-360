@@ -11,6 +11,32 @@ public sealed class SettingsProfileTests : IDisposable
     private SettingsService Open() => new(NullLogger<SettingsService>.Instance, _profile);
 
     [Fact]
+    public void SetupSurvivesInstallationRestartSkipAndSubsequentSettingsEdits()
+    {
+        var first = Open();
+        first.Load();
+        Assert.Equal(SetupPrompt.Offer, first.Current.HeadphoneSetup);
+        first.Current.HeadphoneSetup = SetupPrompt.ResumeInstallation;
+        Assert.True(first.Save());
+
+        var resume = Open();
+        resume.Load();
+        Assert.Equal(SetupPrompt.ResumeInstallation, resume.Current.HeadphoneSetup);
+        resume.Current.HeadphoneSetup = SetupPrompt.Hidden;
+        Assert.True(resume.Save());
+        var draft = resume.Current.Clone();
+        draft.RadarSize = 400;
+        Assert.True(resume.Commit(draft));
+
+        var next = Open();
+        next.Load();
+        Assert.Equal(SetupPrompt.Hidden, next.Current.HeadphoneSetup);
+        Assert.Equal(400, next.Current.RadarSize);
+        Assert.False(next.Current.AutoSwitchDefaultDevice);
+        Assert.False(next.Current.AutoSwitchMicrophone);
+    }
+
+    [Fact]
     public void DiscardedDraftDoesNotAffectNextSave()
     {
         var settings = Open();

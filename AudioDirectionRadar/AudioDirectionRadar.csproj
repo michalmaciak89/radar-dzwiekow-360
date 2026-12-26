@@ -10,7 +10,7 @@
     <AssemblyName>AudioDirectionRadar</AssemblyName>
     <Product>Radar Dźwięków 360</Product>
     <AssemblyTitle>Radar Dźwięków 360</AssemblyTitle>
-    <Version>0.2.0</Version>
+    <Version>0.2.1</Version>
     <RootNamespace>AudioDirectionRadar</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Platforms>x64</Platforms>

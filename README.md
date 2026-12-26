@@ -31,7 +31,7 @@ Po włączeniu odsłuchu program emuluje układ głośników 7.1 na zwykłych s�
 | Krok | Co zrobić |
 | --- | --- |
 | 1. [VB-CABLE](docs/INSTRUKCJA.md#kabel) | Pobierz sterownik ze strony VB-Audio i zainstaluj go zgodnie ze wskazówkami. Wybierz **Wznów po restarcie**, uruchom ponownie Windows i otwórz radar. Jeśli kabel jest już dostępny, kreator pominie instalację. |
-| 2. [Windows](docs/INSTRUKCJA.md#kanaly) | W panelu dźwięku wybierz **Odtwarzanie → CABLE Input → Konfiguruj → 7.1**. Wróć do kreatora i kliknij **Sprawdź ponownie**. |
+| 2. [Windows](docs/INSTRUKCJA.md#kanaly) | Jeśli kabel udostępnia już 7.1, kliknij **Dalej**. W przeciwnym razie w panelu dźwięku wybierz **Odtwarzanie → CABLE Input → Konfiguruj → 7.1**. Wróć i kliknij **Sprawdź ponownie**. |
 | 3. [Gra](docs/INSTRUKCJA.md#trasa) | Włącz 7.1 w grze. Skieruj na kabel tylko grę lub tymczasowo przełącz domyślne wyjścia Windows. Pierwszy wariant pozwala oddzielić rozmowy i powiadomienia od gry. |
 | 4. [Słuchawki](docs/INSTRUKCJA.md#odsluch) | Wybierz swoje słuchawki i zaznacz **Włącz odsłuch na słuchawkach** lub wybierz **Dalej bez odsłuchu**. |
 | 5. [Kierunki](docs/INSTRUKCJA.md#pomiar) | Uruchom test głośników w Windows i kliknij **Sprawdź kanały**. Powtórz pomiar w grze. Po zakończeniu wybierz **Przejdź do radaru**. |
@@ -62,6 +62,6 @@ dotnet build AudioDirectionRadar.slnx -c Release
 dotnet run --project AudioDirectionRadar -c Release --no-build
 ```
 
-Aby uruchomić testy xUnit, użyj `dotnet test AudioDirectionRadar.slnx -c Release`. Testy obejmują m.in. mapowanie kanałów, filtrację, dopasowanie próbek, odsłuch i przywracanie urządzeń na symulowanych sesjach. Plik `taunt.mp3` jest próbką testową.
+Aby uruchomić testy xUnit, użyj `dotnet test AudioDirectionRadar.slnx -c Release`. Testy obejmują m.in. mapowanie kanałów, filtrację, dopasowanie próbek, odsłuch, wznawianie kreatora, rozpoznawanie 7.1 i przywracanie urządzeń na symulowanych sesjach. Plik `taunt.mp3` jest próbką testową.
 
 [Zgłoś problem na GitHubie](https://github.com/michalmaciak89/radar-dzwiekow-360/issues). Podaj wersję programu i Windows, format z nagłówka panelu oraz kroki prowadzące do problemu. Pomiń prywatne nagrania, ścieżki do plików i dane konta.

@@ -30,11 +30,11 @@ Program dla Windows 10 i 11 x64 powstał z myślą o graczach z trudnościami ze
 
 ### Przejdź przez pięć kroków
 
-1. **Sprawdź lub zainstaluj VB-CABLE.** Jeżeli radar wykryje kabel, przejdzie prosto do kroku 2. W przeciwnym razie otwórz **Stronę pobierania VB-CABLE** i [zainstaluj sterownik](#kabel). Przycisk **Wznów po restarcie** zapisuje etap i zamyka kreator. Samodzielnie uruchom ponownie Windows i otwórz radar. Program sprawdzi, czy kabel jest już dostępny.
-2. **Ustaw 7.1 w Windows.** Wybierz na liście **CABLE Input**, otwórz **Panel dźwięku** i [skonfiguruj 7.1](#kanaly). Wróć i kliknij **Sprawdź ponownie**. Przycisk **Dalej** stanie się dostępny, gdy wybrany kabel udostępni osiem kanałów z osobnymi bokami i tyłem.
-3. **Skieruj dźwięk gry na kabel.** W grze wybierz tryb 7.1, a następnie [wybierz sposób przekazywania dźwięku](#trasa). W dolnej części okna sprawdź nazwę aktywnego źródła i format. Dopiero gdy radar odbiera 7.1 z wybranego kabla, przejdziesz dalej.
+1. **Sprawdź lub zainstaluj VB-CABLE.** Jeżeli radar wykryje kabel, przejdzie prosto do kroku 2. W przeciwnym razie kliknij **Strona pobierania VB-CABLE** i [zainstaluj sterownik](#kabel). Przycisk **Wznów po restarcie** zapisuje etap i zamyka kreator. Samodzielnie uruchom ponownie Windows i otwórz radar. Program sprawdzi, czy kabel jest już dostępny.
+2. **Ustaw 7.1 w Windows.** Wybierz na liście **CABLE Input**. Jeśli widzisz komunikat **Windows udostępnia układ 7.1**, kliknij **Dalej**. W przeciwnym razie otwórz **Panel dźwięku**, [skonfiguruj 7.1](#kanaly), wróć i kliknij **Sprawdź ponownie**. Kreator wymaga pełnego układu z kanałem centralnym, basowym, oboma bokami i tyłem.
+3. **Skieruj dźwięk gry na kabel.** W grze wybierz tryb 7.1, a następnie [wybierz sposób przekazywania dźwięku](#trasa). W dolnej części okna sprawdź nazwę aktywnego źródła i format. Gdy radar połączy się z wyjściem 7.1, kliknij **Dalej**. Komunikat **Teraz · Brak sygnału** oznacza, że w tej chwili radar nie wykrywa dźwięku. Możesz skonfigurować słuchawki, zanim włączysz grę.
 4. **Wybierz słuchawki.** Wskaż fizyczne słuchawki i zaznacz **Włącz odsłuch na słuchawkach**. Jeśli chcesz korzystać tylko z obrazu, wybierz **Dalej bez odsłuchu**. [Szczegóły odsłuchu](#odsluch).
-5. **Sprawdź kierunki dźwięku.** Uruchom test głośników w Windows i kliknij **Sprawdź kanały**. [Odczytaj wynik](#pomiar) i powtórz próbę w grze. Wybierz **Przejdź do radaru**. Pomiar można też wykonać później w panelu głównym.
+5. **Sprawdź kierunki dźwięku.** Uruchom test głośników w Windows i kliknij **Sprawdź kanały**. [Odczytaj wynik](#pomiar) i powtórz próbę w grze. Przycisk **Przejdź do radaru** pokazuje nakładkę, również jeśli wcześniej była ukryta. Podczas pomiaru poczekaj na wynik albo kliknij **Przerwij test**. Pomiar możesz też wykonać później w panelu głównym.
 
 ### Gdy masz już wyjście wielokanałowe
 
@@ -130,6 +130,8 @@ Słowa „Input” i „Output” opisują kierunek względem wirtualnego kabla.
 
 ### Instalacja krok po kroku
 
+![Krok 1 kreatora przy braku sterownika. Przycisk pobierania otwiera stronę VB-Audio. Na dole jest przycisk Wznów po restarcie.](obrazy/instalacja-vb-cable.png)
+
 1. Zapisz pracę i zamknij grę oraz komunikator. Po instalacji trzeba będzie ponownie uruchomić Windows.
 2. Pobierz podstawowy pakiet **VB-CABLE Virtual Audio Device** dla Windows z [oficjalnej strony VB-Audio](https://vb-audio.com/Cable/). Możesz tam też przejść z radaru przez **Kreator konfiguracji 7.1 → Skonfiguruj 7.1 → Strona pobierania VB-CABLE**. Do opisanej konfiguracji wystarczy jeden kabel.
 3. Kliknij pobrany plik ZIP prawym przyciskiem i wybierz **Wyodrębnij wszystkie**. Otwórz rozpakowany katalog.
@@ -146,6 +148,8 @@ Sterownik VB-CABLE jest oddzielnym produktem VB-Audio. Paczka radaru go nie zawi
 
 W kroku 3 kreatora wybierz **jeden z dwóch wariantów**. Najpierw [ustaw 7.1 w Windows i grze](#kanaly). Po przełączeniu na kabel gra może zamilknąć w słuchawkach, choć radar już odbiera sygnał. Odsłuch włączysz w kroku 4.
 
+![Krok 3 kreatora. Wybrany kabel udostępnia osiem kanałów, ale gra jeszcze nie wysyła dźwięku. Przycisk Dalej jest aktywny.](obrazy/polaczenie-71.png)
+
 ### Wariant A — tylko gra, rozmowy zostają na słuchawkach
 
 1. Pozostaw fizyczne słuchawki lub głośniki jako wyjście domyślne Windows. W radarze pozostaw wyłączone automatyczne przełączanie na VB-CABLE. Jeśli radar przełączył już cały komputer, najpierw kliknij **Przywróć urządzenia**.
@@ -159,7 +163,7 @@ W kroku 3 kreatora wybierz **jeden z dwóch wariantów**. Najpierw [ustaw 7.1 w 
 1. W grze i jej wierszu w mikserze ustaw wyjście **Domyślne**.
 2. W kroku 3 wybierz **Ustaw kabel jako wyjście i uruchom nasłuch**. Zmiana obejmuje domyślne wyjścia systemu, multimediów i rozmów. Mikrofon pozostaje bez zmian. Aplikacje z własnym przypisaniem mogą nadal odtwarzać na innym urządzeniu.
 3. W dolnej części okna sprawdź, czy aktywnym źródłem jest właściwy kabel. Kliknij **Dalej** i [wybierz słuchawki](#odsluch).
-4. **Zamknij** zamyka sam kreator. Jeśli chcesz od razu zakończyć przełączenie, kliknij **Przywróć urządzenia**. Po zakończeniu sesji przy następnym uruchomieniu możesz przełączyć kabel ponownie lub wcześniej włączyć automatykę.
+4. **Zamknij** zamyka sam kreator. Jeśli chcesz od razu zakończyć przełączenie, kliknij **Przywróć urządzenia**. Z kroku 4 lub 5 wrócisz wtedy do wyboru źródła w kroku 3. Po zakończeniu sesji przy następnym uruchomieniu możesz przełączyć kabel ponownie lub wcześniej włączyć automatykę.
 
 ### Automatyczne przełączanie przy każdym uruchomieniu nasłuchu
 
@@ -208,10 +212,10 @@ Używaj tylko jednej metody odsłuchu naraz, aby uniknąć echa. Ustawienie syst
 
 Informacja **8 kanałów** w nagłówku mówi, ile kanałów udostępnia urządzenie. Gra może nadal wysyłać tylko dwa różne sygnały. Do rozpoznania kierunków potrzeba osobnych dźwięków w odpowiednich kanałach.
 
-1. W kroku 5 kreatora obserwuj poziomy kanałów podczas pomiaru. Jeśli używasz panelu głównego, włącz nasłuch i rozwiń **Diagnostyka i poziomy kanałów**. Wartość **RMS** opisuje średni poziom sygnału po filtracji, a **Szczyt** pokazuje jego najwyższy poziom w analizowanym bloku.
+1. W kroku 5 kreatora obserwuj poziomy kanałów podczas pomiaru. W małym oknie przewiń środkową część kreatora, żeby zobaczyć wszystkie kanały. Jeśli używasz panelu głównego, włącz nasłuch i rozwiń **Diagnostyka i poziomy kanałów**. Wartość **RMS** opisuje średni poziom sygnału po filtracji, a **Szczyt** pokazuje jego najwyższy poziom w analizowanym bloku.
 2. Otwórz **Win + R → `mmsys.cpl` → Odtwarzanie**, zaznacz badane wyjście i wybierz **Konfiguruj**. Uruchom test głośników. Jeżeli okno pozwala klikać poszczególne głośniki, klikaj je po kolei i porównuj podświetlane kierunki z pozycjami na kole.
 3. Podczas sekwencji kliknij **Sprawdź kanały** w kreatorze lub sekcji **Test kanałów** panelu głównego. Pomiar obejmuje 8 sekund odebranych próbek. Jeśli danych jest za mało, zakończy się po 15 sekundach. Możesz go przerwać.
-4. Przeczytaj wynik. Gdy brakuje któregoś kierunku, powtórz próbę z sygnałem w tej części koła. Kanał basowy LFE może pozostać cichy. Zmiana urządzenia unieważnia poprzedni wynik.
+4. Przeczytaj wynik. Dotyczy ostatniego pomiaru. Wskaźnik **Teraz** pokazuje, czy aktualnie jest sygnał. Może pokazywać ciszę po zakończeniu udanej próby. Gdy brakuje któregoś kierunku, powtórz próbę z sygnałem w tej części koła. Kanał basowy LFE może pozostać cichy. Zmiana urządzenia unieważnia poprzedni wynik.
 5. Powtórz pomiar w grze, w scenie z dźwiękami po bokach i z tyłu. Jeżeli test Windows daje wyraźnie różne kierunki, a gra pokazuje tylko lewo i prawo, sprawdź ustawienia dźwięku gry.
 
 Pomiar sprawdza aktywność i podobieństwo sygnałów między kanałami. Do potwierdzenia pełnego układu potrzeba aktywności wszystkich kierunków bez silnego powielenia sygnału. Cicha scena albo zbyt krótki fragment sekwencji mogą dać niepełny wynik mimo poprawnej konfiguracji.
@@ -285,6 +289,8 @@ Aby usunąć przenośną wersję radaru, usuń jej rozpakowany folder. Sterownik
 | Nie mogę przejść do kolejnego kroku | W kroku 2 wybierz kabel i kliknij **Sprawdź ponownie** po ustawieniu 7.1 w Windows. W kroku 3 uruchom nasłuch wybranego kabla. Sprawdź aktywne źródło u dołu okna. |
 | Koło się nie pojawia | Na czas konfiguracji radar jest ukryty. Zamknij kreator. Wybierz **Pokaż radar**, włącz **Zawsze na wierzchu** i spróbuj trybu okna bez ramek w grze. |
 | Koło jest puste mimo dźwięku w grze | Porównaj wyjście gry i źródło radaru. Wyłącz **Pokazuj tylko cel**. Sprawdź poziomy w diagnostyce, wyciszenie gry oraz próg odcięcia szumu. |
+| Kabel przestał działać w kroku 4 lub 5 | Użyj **Wstecz**, wróć do kroku 2 i kliknij **Sprawdź ponownie**. W kroku 3 wybierz źródło jeszcze raz i sprawdź format. |
+| Nie ma słuchawek na liście | Podłącz je i kliknij **Odśwież urządzenia** w kroku 4. Bez fizycznego wyjścia możesz wybrać **Dalej bez odsłuchu**. |
 | Gra zamilkła po wyborze CABLE Input | [Włącz odsłuch na fizycznych słuchawkach](#odsluch) albo [przywróć poprzednie wyjście](#powrot). |
 | Słychać echo lub podwójny dźwięk | Pozostaw tylko jeden odsłuch. Sprawdź pole **Nasłuchuj tego urządzenia** w Windows i opcję odsłuchu w radarze. |
 | Rozmówcy słyszą grę | W Windows i komunikatorze wybierz swój fizyczny mikrofon. Wyłącz przełączanie mikrofonu na VB-CABLE w radarze. |

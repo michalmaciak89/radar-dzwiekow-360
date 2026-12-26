@@ -108,6 +108,7 @@ public sealed class MainViewModel : ViewModelBase
     public string ActiveName => _activeName;
     public string DiagFormat => _format;
     public string Signal => _signal;
+    public bool HasSignal { get; private set; }
     public string MetricsText => _metricsText;
     public string Levels => _levels;
     public string? ErrorText => _settings.SaveError ?? _error;
@@ -283,7 +284,7 @@ public sealed class MainViewModel : ViewModelBase
         _timer.Start();
         await StartCaptureAsync();
         if (HeadphoneSetup != SetupPrompt.Hidden && Application.Current?.MainWindow is { IsVisible: true })
-            OpenSetupWizard();
+            ShowSetupWizard();
     }
 
     private async void OnSettingsChanged(object? sender, AppSettings next)
@@ -317,7 +318,9 @@ public sealed class MainViewModel : ViewModelBase
         }
         ApplyTargetOptions();
         RefreshDevices();
-        SetOverlay(profile.OverlayVisible, false);
+        // Przy pierwszym starcie pokaż radar dopiero po zamknięciu kreatora.
+        if (previous != null || profile.HeadphoneSetup == SetupPrompt.Hidden)
+            SetOverlay(profile.OverlayVisible, false);
         OnPropertyChanged(nameof(TargetThreshold));
         OnPropertyChanged(nameof(TargetHoldSeconds));
         OnPropertyChanged(nameof(IsBinaural));
@@ -530,7 +533,7 @@ public sealed class MainViewModel : ViewModelBase
             var cable = VirtualDeviceService.SelectCable(Cables, cableId) ??
                      (Cables.Count == 1 ? Cables[0] : null);
             var outputs = new List<AudioDeviceInfo> { Choice("", "Automatycznie · inne wyjście fizyczne") };
-            outputs.AddRange(_binaural.GetPhysicalOutputDevices());
+            outputs.AddRange(devices.Where(d => !VirtualDeviceService.IsVirtualName(d.FriendlyName)));
             var output = SelectOrMissing(outputs, Settings.BinauralOutputDeviceId);
             BinauralOutputs = outputs;
             OnPropertyChanged(nameof(Devices));
@@ -579,20 +582,26 @@ public sealed class MainViewModel : ViewModelBase
     private void OpenSetupWizard()
     {
         RefreshDevices();
+        ShowSetupWizard();
+    }
+
+    private void ShowSetupWizard()
+    {
         // Nakładka "zawsze na wierzchu" nie może zasłaniać kroków kreatora.
-        bool restoreOverlay = _overlayVisible;
+        bool restoreOverlay = Settings.OverlayVisible;
+        bool showRadar = false;
         SetOverlay(false, false);
         try
         {
             var window = _services.GetRequiredService<SetupWizardWindow>();
             window.Owner = Application.Current.MainWindow;
-            window.ShowDialog();
+            showRadar = window.ShowDialog() == true;
         }
         finally
         {
             if (!_dispatcher.HasShutdownStarted)
             {
-                SetOverlay(restoreOverlay, false);
+                SetOverlay(restoreOverlay || showRadar, showRadar && !restoreOverlay);
                 RefreshDevices();
             }
         }
@@ -692,8 +701,9 @@ public sealed class MainViewModel : ViewModelBase
         SetProperty(ref _activeName, device?.FriendlyName ?? "Brak aktywnego źródła", nameof(ActiveName));
         SetProperty(ref _format, device == null ? "—" :
             $"{_engine.CurrentModeName} · {device.ChannelCount} kan. · {device.SampleRate / 1000d:0.##} kHz · {device.BitsPerSample} bit", nameof(DiagFormat));
-        bool signal = snap != null && snap.ChannelPeak.ContainsAnyExceptInRange(0f, 0.0001f);
-        SetProperty(ref _signal, !running ? "" : signal ? "Jest sygnał" : "Brak sygnału", nameof(Signal));
+        HasSignal = snap != null && snap.ChannelPeak.ContainsAnyExceptInRange(0f, 0.0001f);
+        if (SetProperty(ref _signal, !running ? "" : HasSignal ? "Jest sygnał" : "Brak sygnału", nameof(Signal)))
+            OnPropertyChanged(nameof(HasSignal));
         SetProperty(ref _metricsText, $"Klatki/s {_metrics.RenderFps:0}    ·    Długość bloku {(snap == null ? 0 : _metrics.CaptureLatencyMs):0.#} ms    ·    Bloki/s {(snap == null ? 0 : _metrics.BuffersPerSecond):0}", nameof(MetricsText));
         SetProperty(ref _levels, FormatLevels(snap, _capture.CurrentLayout), nameof(Levels));
         if (running && _binauralEnabled && !_binaural.IsActive && _binaural.LastError is { } failure)
