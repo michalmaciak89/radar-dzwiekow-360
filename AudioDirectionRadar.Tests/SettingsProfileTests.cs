@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Michał Maciak (pirAACi)
+// SPDX-License-Identifier: GPL-3.0-only
 using System.IO;
 using AudioDirectionRadar.Settings;
 using Microsoft.Extensions.Logging.Abstractions;

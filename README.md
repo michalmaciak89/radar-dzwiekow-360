@@ -1,16 +1,25 @@
 # Radar Dźwięków 360
 
-**Wirtualne 7.1 na zwykłych słuchawkach. Zobacz, skąd dochodzi dźwięk w grze.**
+[English guide](README.en.md) · [Instrukcja po polsku](docs/INSTRUKCJA.md) · [Zgłoś problem](https://github.com/michalmaciak89/radar-dzwiekow-360/issues/new/choose)
 
-Kroki po prawej stronie czy za plecami? Radar Dźwięków 360 pokazuje kierunek na ekranie. Pomaga odnaleźć członka drużyny po głosie postaci, zauważyć nadjeżdżający pojazd albo w porę odwrócić się w stronę zagrożenia.
+**Kroki z prawej strony czy za plecami?** Radar pokazuje na ekranie, skąd dochodzą dźwięki w grze. Powstał z myślą o graczach niesłyszących i słabosłyszących. Kierunki możesz sprawdzić wzrokowo już podczas konfiguracji, a potem grać z samym obrazem lub z wirtualnym dźwiękiem 7.1 na zwykłych słuchawkach.
 
-**[Pobierz program dla Windows 10 i 11 x64](https://github.com/michalmaciak89/radar-dzwiekow-360/releases/latest/download/Radar-Dzwiekow-360-win-x64.zip)** · [Instrukcja po polsku](docs/INSTRUKCJA.md) · [Wydania](https://github.com/michalmaciak89/radar-dzwiekow-360/releases)
+**[Pobierz program dla Windows 10 i 11 x64](https://github.com/michalmaciak89/radar-dzwiekow-360/releases/latest/download/Radar-Dzwiekow-360-win-x64.zip)** · [Wydania i sumy kontrolne](https://github.com/michalmaciak89/radar-dzwiekow-360/releases)
 
 <p align="center">
   <img src="docs/obrazy/radar-71.png" width="320" alt="Radar 7.1. Najsilniejszy sygnał i różowy znacznik są po prawej. Słabsze sygnały widać z przodu po lewej i z tyłu po prawej.">
 </p>
 
-Radar powstał z myślą o osobach niesłyszących, słabosłyszących i wszystkich, którym trudno rozpoznać kierunek dźwięku. Jest częścią większego projektu platformy **[Piraaci.pl](https://piraaci.pl/)**, która pomaga osobom z niepełnosprawnościami pokonywać bariery w dostępie do rozrywki i wspólnej gry.
+Na ilustracji najsilniejszy sygnał dochodzi z prawej. Słabsze widać z przodu po lewej i z tyłu po prawej. Różowy punkt oznacza podobieństwo do wybranej próbki dźwięku.
+
+## Wybierz sposób korzystania
+
+| Chcę… | Od czego zacząć |
+| --- | --- |
+| Zobaczyć lewą i prawą stronę | Wybierz **Pomiń**, a w **Źródle dźwięku** ustaw to samo wyjście stereo, z którego korzysta gra. Kliknij **Uruchom**, jeśli nasłuch jest zatrzymany. Dodatkowy sterownik jest zbędny. |
+| Odróżnić przód, boki i tył | Gra musi wysyłać osobne kanały. Wybierz swoje wyjście wielokanałowe lub przejdź przez [kreator 7.1](#pierwsze-uruchomienie). Samo stereo nie pozwala wiarygodnie odróżnić przodu od tyłu. |
+| Grać bez odsłuchu | W kroku 4 wybierz **Dalej bez odsłuchu**. Pozostaw włączone efekty w grze, żeby radar miał sygnał do analizy. |
+| Przywrócić dźwięk po zmianie urządzenia | Wybierz **Przywróć urządzenia**. Jeśli wyjście gry zmieniono ręcznie, [cofnij też przypisanie w Windows lub w grze](docs/INSTRUKCJA.md#powrot). |
 
 ## Jak działa 7.1 na zwykłych słuchawkach?
 
@@ -62,6 +71,18 @@ dotnet build AudioDirectionRadar.slnx -c Release
 dotnet run --project AudioDirectionRadar -c Release --no-build
 ```
 
-Aby uruchomić testy xUnit, użyj `dotnet test AudioDirectionRadar.slnx -c Release`. Testy obejmują m.in. mapowanie kanałów, filtrację, dopasowanie próbek, odsłuch, wznawianie kreatora, rozpoznawanie 7.1 i przywracanie urządzeń na symulowanych sesjach. Plik `taunt.mp3` jest próbką testową.
+Aby uruchomić testy xUnit, użyj `dotnet test AudioDirectionRadar.slnx -c Release`. Testy obejmują m.in. mapowanie kanałów, filtrację, dopasowanie próbek, odsłuch, wznawianie kreatora, rozpoznawanie 7.1 i przywracanie urządzeń na symulowanych sesjach. Do sprawdzania obsługi MP3 służy [syntetyczny sygnał o zmiennej częstotliwości](AudioDirectionRadar.Tests/Fixtures/README.md).
 
 [Zgłoś problem na GitHubie](https://github.com/michalmaciak89/radar-dzwiekow-360/issues). Podaj wersję programu i Windows, format z nagłówka panelu oraz kroki prowadzące do problemu. Pomiń prywatne nagrania, ścieżki do plików i dane konta.
+
+## O projekcie
+
+Radar jest częścią [pirAACi](https://piraaci.pl/). W ramach tej samej inicjatywy powstaje [HeadMouse](https://github.com/michalmaciak89/mysz-zyroskopowa), mysz Bluetooth sterowana ruchami głowy.
+
+## Autor i licencja
+
+Autorem oryginału jest **Michał Maciak** ([@michalmaciak89](https://github.com/michalmaciak89)). Copyright © 2026 Michał Maciak (pirAACi).
+
+Własne materiały projektu w tej wersji są dostępne na [licencji GNU GPL w wersji 3](LICENSE) (`GPL-3.0-only`). Możesz korzystać z programu, zmieniać go i sprzedawać. Gdy przekazujesz innym zmienioną wersję, zachowaj informacje o autorstwie, oznacz zmiany i ich datę oraz udostępnij program objęty GPL na tych samych warunkach. Odbiorcom gotowego programu zapewnij dostęp do odpowiadających mu źródeł zgodnie z licencją. [Biblioteki i sterowniki mają własne warunki](docs/DEPENDENCIES.md).
+
+Jeśli poprawisz działanie Radaru lub instrukcję, proszę, [prześlij mi poprawkę](CONTRIBUTING.md). Dzięki temu będę mógł uwzględnić ją w kolejnym wydaniu. Przesłanie zmian do tego repozytorium jest dobrowolne.

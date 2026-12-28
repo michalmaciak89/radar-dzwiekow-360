@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 Michał Maciak (pirAACi) -->
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
 <Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
@@ -18,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="../taunt.mp3" Link="taunt.mp3" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Fixtures/sweep.mp3" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="..\AudioDirectionRadar\AudioDirectionRadar.csproj" />
   </ItemGroup>
 

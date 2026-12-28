@@ -1,3 +1,5 @@
+<!-- SPDX-FileCopyrightText: 2026 Michał Maciak (pirAACi) -->
+<!-- SPDX-License-Identifier: GPL-3.0-only -->
 <Solution>
   <Project Path="AudioDirectionRadar.Tests/AudioDirectionRadar.Tests.csproj">
     <Platform Project="x64" />

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: 2026 Michał Maciak (pirAACi)
+// SPDX-License-Identifier: GPL-3.0-only
 using System.IO;
 using AudioDirectionRadar.Analysis;
 using AudioDirectionRadar.Audio;
@@ -99,7 +101,7 @@ public sealed class RadarRegressionTests
     [Fact]
     public void ReferenceMp3MatchesItselfAndRejectsTwoKilohertz()
     {
-        string path = Path.Combine(AppContext.BaseDirectory, "taunt.mp3");
+        string path = Path.Combine(AppContext.BaseDirectory, "Fixtures", "sweep.mp3");
         using var detector = new TargetSoundDetector(Rate);
         detector.Load(path);
         detector.ProcessMono(TargetSoundDetector.ReadMonoResampled(path, Rate));
