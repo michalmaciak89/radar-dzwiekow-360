@@ -1,0 +1,25 @@
+name: Radar - kompilacja i testy na żądanie
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - name: Pobierz biblioteki
+        run: dotnet restore AudioDirectionRadar.slnx
+      - name: Zbuduj program i projekt testów
+        run: dotnet build AudioDirectionRadar.slnx -c Release --no-restore
+      - name: Uruchom testy
+        run: dotnet test AudioDirectionRadar.slnx -c Release --no-build
