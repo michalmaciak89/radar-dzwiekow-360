@@ -1,4 +1,8 @@
-# Radar Dźwięków 360 — wirtualne 7.1 na zwykłych słuchawkach
+# Sound Radar 360 · Radar Dźwięków 360
+
+[English setup guide](../README.en.md) · [Strona projektu](../README.md#polski)
+
+**Wirtualne 7.1 na zwykłych słuchawkach**
 
 W grze korzystającej z dźwięku 7.1 radar pokazuje na ekranie, czy kroki dobiegają z przodu, z boku czy zza pleców. Zwykłe słuchawki wystarczą do odsłuchu przestrzennego. Jeśli polegasz wyłącznie na obrazie, możesz przejść całą konfigurację i sprawdzić kierunki wzrokowo.
 

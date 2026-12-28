@@ -1,10 +1,10 @@
-# Składniki Radaru · Radar dependencies
+# Radar dependencies · Składniki Radaru
 
-[Polski](../README.md) · [English](../README.en.md) · [GPL-3.0-only](../LICENSE)
-
-Licencja Radaru obejmuje własne materiały projektu w tej wersji, w tym kod, instrukcje i syntetyczną próbkę MP3. Biblioteki, środowisko .NET i osobno instalowany sterownik mają własne warunki. Przy rozpowszechnianiu gotowej paczki zachowaj wymagane informacje o prawach autorskich oraz teksty licencji jej składników.
+[English](../README.en.md) · [Polski](../README.pl.md) · [GPL-3.0-only](../LICENSE)
 
 The license in this revision covers the project's original materials, including source, documentation and the synthetic MP3 fixture. Third-party dependencies keep their respective licenses.
+
+Licencja Radaru obejmuje własne materiały projektu w tej wersji, w tym kod, instrukcje i syntetyczną próbkę MP3. Biblioteki, środowisko .NET i osobno instalowany sterownik mają własne warunki. Przy rozpowszechnianiu gotowej paczki zachowaj wymagane informacje o prawach autorskich oraz teksty licencji jej składników.
 
 | Component | Purpose | Where to find the terms |
 | --- | --- | --- |

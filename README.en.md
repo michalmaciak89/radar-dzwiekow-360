@@ -1,6 +1,6 @@
-# Radar Dźwięków 360 · See where game sounds come from
+# Sound Radar 360 · Radar Dźwięków 360
 
-[Polski](README.md) · [Download for Windows 10 and 11 x64](https://github.com/michalmaciak89/radar-dzwiekow-360/releases/latest/download/Radar-Dzwiekow-360-win-x64.zip) · [Releases and checksums](https://github.com/michalmaciak89/radar-dzwiekow-360/releases) · [Get help](https://github.com/michalmaciak89/radar-dzwiekow-360/issues/new/choose)
+[Project overview](README.md) · [Po polsku](README.pl.md) · [Download for Windows 10 and 11 x64](https://github.com/michalmaciak89/radar-dzwiekow-360/releases/latest/download/Radar-Dzwiekow-360-win-x64.zip) · [Releases and checksums](https://github.com/michalmaciak89/radar-dzwiekow-360/releases) · [Get help](https://github.com/michalmaciak89/radar-dzwiekow-360/issues/new/choose)
 
 Footsteps on your right or behind you? Radar turns game audio into a circular display for deaf and hard-of-hearing players. You can set it up using visual meters alone. Headphone playback is optional.
 
