@@ -31,7 +31,7 @@ Po włączeniu odsłuchu program emuluje układ głośników 7.1 na zwykłych s�
 
 ## Pierwsze uruchomienie
 
-1. Pobierz **Radar-Dzwiekow-360-win-x64.zip** i wybierz **Wyodrębnij wszystkie**. Paczka zawiera środowisko .NET i instrukcję offline **INSTRUKCJA.html**.
+1. Pobierz **Radar-Dzwiekow-360-win-x64.zip** i wybierz **Wyodrębnij wszystkie**. W paczce 0.2.2 znajdziesz środowisko .NET oraz dwie instrukcje działające bez internetu, polską **INSTRUKCJA.html** i angielską **GUIDE.html**.
 2. Otwórz rozpakowany folder i uruchom **`AudioDirectionRadar.exe`**. Zostaw pozostałe pliki w folderze programu.
 3. Na ekranie powitalnym wybierz **Skonfiguruj 7.1**. Jeśli wybierzesz **Pomiń**, wrócisz do konfiguracji przez **Kreator konfiguracji 7.1** w panelu głównym.
 

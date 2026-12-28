@@ -29,7 +29,7 @@ Program dla Windows 10 i 11 x64 powstał z myślą o graczach z trudnościami ze
 ## 1. Pierwsze uruchomienie i kreator 7.1
 
 1. Na stronie [najnowszego wydania](https://github.com/michalmaciak89/radar-dzwiekow-360/releases/latest) znajdź sekcję **Assets** i pobierz **Radar-Dzwiekow-360-win-x64.zip**. Archiwa „Source code” zawierają kod dla programistów.
-2. Kliknij plik ZIP prawym przyciskiem, wybierz **Wyodrębnij wszystkie** i otwórz rozpakowany folder. Uruchom **`AudioDirectionRadar.exe`**. Paczka zawiera środowisko .NET. Zostaw pozostałe pliki obok programu.
+2. Kliknij plik ZIP prawym przyciskiem, wybierz **Wyodrębnij wszystkie** i otwórz rozpakowany folder. Uruchom **`AudioDirectionRadar.exe`**. Paczka zawiera środowisko .NET. Zostaw pozostałe pliki obok programu. Instrukcje otworzysz bez internetu w przeglądarce. Wybierz **INSTRUKCJA.html** po polsku lub **GUIDE.html** po angielsku.
 3. Na pytanie **Chcesz włączyć 7.1 na zwykłych słuchawkach?** wybierz **Skonfiguruj 7.1**. Samo otwarcie kreatora nie zmienia domyślnego wyjścia Windows. Jeśli wybierzesz **Pomiń**, propozycja nie będzie wracać przy każdym uruchomieniu. Otworzysz ją ponownie przyciskiem **Kreator konfiguracji 7.1**.
 
 ### Przejdź przez pięć kroków

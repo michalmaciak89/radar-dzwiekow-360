@@ -12,7 +12,11 @@
     <AssemblyName>AudioDirectionRadar</AssemblyName>
     <Product>Radar Dźwięków 360</Product>
     <AssemblyTitle>Radar Dźwięków 360</AssemblyTitle>
-    <Version>0.2.1</Version>
+    <Version>0.2.2</Version>
+    <Authors>Michał Maciak (pirAACi)</Authors>
+    <Copyright>Copyright © 2026 Michał Maciak (pirAACi)</Copyright>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/michalmaciak89/radar-dzwiekow-360</RepositoryUrl>
     <RootNamespace>AudioDirectionRadar</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <Platforms>x64</Platforms>

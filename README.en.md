@@ -22,7 +22,7 @@ Read the circle like a clock. **12 o’clock** is ahead, **3** is right, **6** i
 
 ## First run
 
-1. Download **Radar-Dzwiekow-360-win-x64.zip** above. Use **Extract all** and open `AudioDirectionRadar.exe` in the extracted folder. Keep the files together. The package includes the .NET runtime and a Polish offline manual.
+1. Download **Radar-Dzwiekow-360-win-x64.zip** above. Use **Extract all** and open `AudioDirectionRadar.exe` in the extracted folder. Keep the files together. Version 0.2.2 includes the .NET runtime and two offline guides, **GUIDE.html** in English and **INSTRUKCJA.html** in Polish.
 2. The interface is in Polish. Choose **Pomiń** (Skip) for your current output, or **Skonfiguruj 7.1** (Set up 7.1) for the wizard.
 3. For an existing output, set **Źródło dźwięku** (Audio source) to the device the game is playing through. Select **Uruchom** (Start) if capture is stopped.
 4. In a practice area, turn the camera near a steady sound. Watch the sectors move. If the circle is hidden, choose **Pokaż radar** (Show radar).

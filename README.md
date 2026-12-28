@@ -14,7 +14,7 @@ Read the circle like a clock. The top is ahead, the bottom is behind. A longer s
 
 ## Start playing
 
-1. Extract the ZIP and open **AudioDirectionRadar.exe**. The app is in Polish. The [English instructions](README.en.md#first-run) show the button names you'll see.
+1. Extract the ZIP and open **AudioDirectionRadar.exe**. The app is in Polish. The [English instructions](README.en.md#first-run) show the button names you'll see. From version 0.2.2, open **GUIDE.html** in the extracted folder for the offline English guide.
 2. **For stereo**, choose **Pomiń** (Skip) and select the game's output in **Źródło dźwięku** (Audio source). You'll see left and right.
 3. **For front, side and rear cues**, the game must send separate surround channels. Use a multichannel output or choose **Skonfiguruj 7.1** (Set up 7.1). The [wizard](README.en.md#set-up-71-with-the-polish-wizard) can route audio through VB-CABLE to ordinary headphones. Playback is optional.
 
@@ -34,7 +34,7 @@ Góra koła oznacza przód, a dół oznacza tył. Im dłuższy sektor, tym silni
 
 ### Pierwsze uruchomienie
 
-1. Rozpakuj ZIP i otwórz **AudioDirectionRadar.exe**.
+1. Rozpakuj ZIP i otwórz **AudioDirectionRadar.exe**. W tym samym folderze znajdziesz polską instrukcję **INSTRUKCJA.html** i od wersji 0.2.2 angielski poradnik **GUIDE.html**. Oba działają bez internetu.
 2. **Jeśli korzystasz ze stereo**, wybierz **Pomiń**. W polu **Źródło dźwięku** wskaż wyjście, którego używa gra. Zobaczysz lewą i prawą stronę.
 3. **Jeśli chcesz odróżnić przód, boki i tył**, gra musi wysyłać osobne kanały. Wybierz wyjście wielokanałowe lub **Skonfiguruj 7.1**. [Kreator](docs/INSTRUKCJA.md#start) pomoże skierować dźwięk przez VB-CABLE na zwykłe słuchawki. Odsłuch możesz pominąć.
 
